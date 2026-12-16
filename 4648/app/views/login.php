@@ -7,3 +7,6 @@
   <button>Se connecter</button>
 </form>
 <?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
+
+
+$etudiant

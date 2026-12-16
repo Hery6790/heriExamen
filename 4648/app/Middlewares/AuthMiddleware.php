@@ -9,7 +9,7 @@ class AuthMiddleware
     public function before(): bool
     {
         if (empty($_SESSION['user'])) {
-            Flight::redirect('/login');
+            Flight::redirect('/liste');
             return false;
         }
         return true;

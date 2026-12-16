@@ -1,0 +1,42 @@
+# A faire
+
+- Interventions
+  - idTracteur
+  - idChauffeur
+  - nomtanana
+  - hectares travaillés
+  - date_debut
+  - date_fin
+  - recette
+  - gasoil  
+
+
+- Chauffeurs
+  - idChauffeur
+  - nom
+
+- ChangerTracteur
+  - idTracteur
+  
+
+- Tracteurs
+  - idTracteur
+
+- Panne
+  - idTracteur
+  - nb_panne
+  - datedebut
+  - datefin
+
+- salaire
+  - idChauffeur
+  - salaire
+
+## gitHub
+
+- Mila mi-creer repo gitHub
+- Miditra gitHub.com
+  - mila mi-clone andefasana an'ilay devoir
+
+## Base de donnee
+
