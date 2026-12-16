@@ -1,22 +1,46 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
 
-$config = require __DIR__ . '/../app/config/config.php';
-
-session_start();
-
-Flight::register('db', PDO::class, [$config['db_dsn']], function (PDO $pdo) {
+// Connexion SQLite partagée
+Flight::register('db', PDO::class, ['sqlite:' . __DIR__ . '/../database/app.sqlite'], function (PDO $pdo) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $pdo->exec('PRAGMA foreign_keys = ON;');
 });
-Flight::set('flight.views.path', $config['views_path']);
 
-require __DIR__ . '/../app/config/routes.php';
+session_start();
+Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
-//Manampotra erreur any amin'ny navigateur
-Flight::set('flight.debug',true);
 
-//Manampotra erreur any amin'ny terminal
-Flight::set('flight.log-errors',true);
+Flight::before('start', function () {
+    $path = parse_url(Flight::request()->url, PHP_URL_PATH) ?? '/';
+
+    // Laisser passer /liste (et /login si vous gardez la route)
+    if ($path === '/liste' || $path === '/login') {
+        return;
+    }
+
+    // Rediriger vers /liste tout de suite (ex: depuis '/')
+    Flight::redirect('/liste');
+    return;
+});
+
+// Liste sur /
+Flight::route('GET /liste', function () {
+    $interventions = Flight::db()->query('SELECT
+        i.idIntervention,
+        i.hectaresTravailles,
+        i.dateDebut,
+        i.dateFin,
+        i.recette AS  montantRecette,
+        i.gasoil AS montantGasoil,
+        (i.recette - i.gasoil) AS benefice
+        FROM interventions i
+        LEFT JOIN tracteur t ON t.idTracteur = i.idTracteur
+        LEFT JOIN chauffeur c ON c.idChauffeur = i.idChauffeur
+        ORDER BY i.idIntervention ASC')->fetchAll();
+
+    Flight::render('liste', ['interventions' => $interventions]);
+});
 
 Flight::start();

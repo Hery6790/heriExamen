@@ -1,18 +1,29 @@
 <?php ob_start(); ?>
-<h1>Liste des tracteurs</h1>
+
+<h1>Liste</h1>
 <table>
 <tr>
-  <th>#</th>
-  <th>Numero</th>
+  <th>id</th>
+  <th>Hectars Travailles</th>
+  <th>Date Debut</th>
+  <th>Date Fin</th>
+  <th>Recette</th>
+  <th>Gasoil</th>
+  <th>Benefice</th>
 </tr>
-<?php foreach ($tracteur as $e): ?>
+<?php foreach ($interventions as $i): ?>
 <tr>
-  <td><?= $e['idTracteur'] ?></td>
-  <td><?= htmlspecialchars($e['numero']) ?></td>
-  <td><a href="/tracteur/<?= $e['id'] ?>">Voir la fiche</a></td>
-  <td><a href="/modifier/<?= $e['id'] ?>">Modifier</a></td>
+  <td><?= (int) $i['idIntervention'] ?></td>
+  <td><?= htmlspecialchars((string) $i['hectaresTravailles']) ?></td>
+  <td><?= htmlspecialchars((string) $i['dateDebut']) ?></td>
+  <td><?= htmlspecialchars((string) $i['dateFin']) ?></td>
+  <td><?= htmlspecialchars((string) $i['montantRecette']) ?></td>
+  <td><?= htmlspecialchars((string) $i['montantGasoil']) ?></td>
+  <td><?= htmlspecialchars((string) $i['benefice']) ?></td>
+</td>
 </tr>
-<?php endforeach; ?>
+  <?php endforeach; ?>
 </table>
 
-<?php $content = ob_get_clean(); include __DIR__ . '/layout.php'; ?>
+<?php $content = ob_get_clean(); 
+include __DIR__ . '/layout.php'; ?>
