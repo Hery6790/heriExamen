@@ -14,18 +14,14 @@ Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
 Flight::before('start', function () {
     $path = parse_url(Flight::request()->url, PHP_URL_PATH) ?? '/';
-
-    // Laisser passer /liste (et /login si vous gardez la route)
     if ($path === '/liste' || $path === '/login') {
         return;
     }
-
-    // Rediriger vers /liste tout de suite (ex: depuis '/')
     Flight::redirect('/liste');
     return;
 });
 
-// Liste sur /
+// Liste
 Flight::route('GET /liste', function () {
     $interventions = Flight::db()->query('SELECT
         i.idIntervention,
@@ -41,6 +37,21 @@ Flight::route('GET /liste', function () {
         ORDER BY i.idIntervention ASC')->fetchAll();
 
     Flight::render('liste', ['interventions' => $interventions]);
+});
+
+//Liste des pannes
+Flight::route('GET /liste', function () {
+    $pannes = Flight::db()->query('SELECT
+        p.idPanne,
+        p.dateDebut,
+        p.dateFin,
+        p.motif,
+        t.numero AS numeroTracteur
+        FROM panne p
+        LEFT JOIN tracteur t ON t.idTracteur = p.idTracteur
+        ORDER BY p.idPanne ASC')->fetchAll();
+
+    Flight::render('pannes', ['liste' => $pannes]);
 });
 
 Flight::start();

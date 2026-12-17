@@ -9,6 +9,7 @@ $pdo->exec('DROP TABLE IF EXISTS interventions');
 $pdo->exec('DROP TABLE IF EXISTS salaire');
 $pdo->exec('DROP TABLE IF EXISTS chauffeur');
 $pdo->exec('DROP TABLE IF EXISTS tracteur');
+$pdo->exec('DROP TABLE IF EXISTS panne');
 
 $pdo->exec('CREATE TABLE tracteur (
     idTracteur INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -25,7 +26,7 @@ $pdo->exec('CREATE TABLE interventions (
     idTracteur INTEGER NOT NULL,
     idChauffeur INTEGER NOT NULL,
     nomToerana TEXT,
-    hectaresTravailles REAL,
+    hectaresTravailles INTEGER,
     dateDebut TEXT,
     dateFin TEXT,
     recette INTEGER,
@@ -39,6 +40,14 @@ $pdo->exec('CREATE TABLE salaire (
     idChauffeur INTEGER NOT NULL,
     salaire INTEGER NOT NULL,
     FOREIGN KEY (idChauffeur) REFERENCES chauffeur(idChauffeur)
+)');
+
+$pdo->exec('CREATE TABLE IF NOT EXISTS panne (
+    idPanne INTEGER PRIMARY KEY AUTOINCREMENT,
+    idTracteur INTEGER NOT NULL,
+    dateDebut TEXT NOT NULL,
+    dateFin TEXT,
+    FOREIGN KEY (idTracteur) REFERENCES tracteur(idTracteur)
 )');
 
 $st = $pdo->prepare('INSERT INTO tracteur (numero) VALUES (?)');
@@ -77,6 +86,16 @@ foreach ([
     [1, 350000],
     [2, 320000],
     [3, 340000],
+] as $row) {
+    $st->execute($row);
+}
+
+
+$st = $pdo->prepare('INSERT INTO panne (idTracteur, dateDebut, dateFin) VALUES (?, ?, ?)');
+foreach ([
+    [1, '2026-12-01', '2026-12-02'],
+    [2, '2026-12-03', '2026-12-03'],
+    [1, '2026-12-04', '2026-12-05'],
 ] as $row) {
     $st->execute($row);
 }

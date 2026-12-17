@@ -24,6 +24,6 @@
 </tr>
   <?php endforeach; ?>
 </table>
-
+<a href="pannes.php">Liste des pannes</a>
 <?php $content = ob_get_clean(); 
 include __DIR__ . '/layout.php'; ?>
